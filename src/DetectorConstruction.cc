@@ -61,7 +61,7 @@ DetectorConstruction::DetectorConstruction()
 {
   fMessenger = new DetectorMessenger(this);
 
-  fDetectorName = "F3";
+  fDetectorName = "YoshiP10";
 
 // parameter values of the detector
 if(fDetectorName == "F3"){
@@ -78,6 +78,18 @@ if(fDetectorName == "F7"){
   fICsizeZ = 586 * mm;  
   fCylRadius = 100.0 * mm;   
   fCylLength = 408.0 * mm;   
+  fNbOfSegments = 6;
+}
+if(fDetectorName == "YoshiP10" || fDetectorName == "YoshiXe"){
+  // Yoshimoto et al. 2025 multisampling IC
+  // Total chamber envelope length from Fig. 1: 600 mm.
+  // Sensitive active gas length: 24 gaps x 20 mm = 480 mm.
+  fICsizeX = 194.0 * mm;     // outer vertical chamber size in Fig. 1
+  fICsizeY = 194.0 * mm;
+  fICsizeZ = 600.0 * mm;     // chamber/envelope length
+
+  fCylRadius = 30.0 * mm;    // sensitive gas radius, diameter 60 mm
+  fCylLength = 480.0 * mm;   // sensitive active length
   fNbOfSegments = 6;
 }
 if(fDetectorName == "F8"){
@@ -156,6 +168,16 @@ pressure = 1.0 * atmosphere;
 else if(fDetectorName == "F7"){
 pressure = 0.8816 * atmosphere;
   }
+else if(fDetectorName == "YoshiP10" || fDetectorName == "YoshiXe"){
+pressure = 620.0 / 760.0 * atmosphere;
+  }
+
+if(fDetectorName == "YoshiP10"){
+density_P10 = 1.275 * mg / cm3;
+  }
+if(fDetectorName == "YoshiXe"){
+density_Xe = 3.29 * mg / cm3;
+  }
 
   G4Material* P10 = new G4Material("P10", density_P10, 2, kStateGas, temperature, pressure);
   P10->AddMaterial(nistManager->FindOrBuildMaterial("G4_Ar"), 0.9);
@@ -165,11 +187,11 @@ pressure = 0.8816 * atmosphere;
   Xe->AddMaterial(nistManager->FindOrBuildMaterial("G4_Xe"), 0.7);
   Xe->AddMaterial(nistManager->FindOrBuildMaterial("G4_METHANE"), 0.3);
 
-if(fDetectorName == "F3" || fDetectorName == "F8" || fDetectorName == "F11"){
+if(fDetectorName == "F3" || fDetectorName == "YoshiP10" || fDetectorName == "F8" || fDetectorName == "F11"){
 fICMaterial = P10;
   fCylinderMaterial = P10;
 }
-if(fDetectorName == "F7"){
+if(fDetectorName == "F7" || fDetectorName == "YoshiXe"){
 fICMaterial = Xe;
   fCylinderMaterial = Xe;
 }
@@ -220,7 +242,7 @@ new G4PVPlacement(nullptr,
                     0,
                     fCheckOverlaps);
   // Cylinder
-  if(fDetectorName == "F3" || fDetectorName == "F7" || fDetectorName == "F8"){
+  if(fDetectorName == "F3" || fDetectorName == "F7" || fDetectorName == "YoshiP10" || fDetectorName == "YoshiXe" || fDetectorName == "F8"){
 G4double firstPosZ = -fCylLength / 2.0 + fSegmentLength / 2.0;
   G4double halfSegmentLen = 0.5 * fSegmentLength;
   G4VisAttributes segmentVisAtt(G4Colour::Yellow());

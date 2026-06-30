@@ -1,6 +1,8 @@
 void Zsiga()
 {
-    TFile* file = TFile::Open("Edeposit.root");
+    const int min_entries = 20;
+
+    TFile* file = TFile::Open("Edeposit_F3_250MeV.root");
     TTree* tree = (TTree*)file->Get("tree");
 
     // 能量沉积总和
@@ -16,7 +18,18 @@ void Zsiga()
 
     TH1D *h_ref = new TH1D("h_ref", "", 1000, 0, 3000);
 
-    tree->Draw("Edep_sum>>h_ref", ref_cut, "goff");
+    Long64_t ref_entries = tree->Draw("Edep_sum>>h_ref", ref_cut, "goff");
+
+    if (ref_entries < min_entries)
+    {
+        std::cout << "Reference Z=40 has only "
+                  << ref_entries
+                  << " entries, stop."
+                  << std::endl;
+
+        delete h_ref;
+        return;
+    }
 
     double Edep_ref =
         h_ref->GetBinCenter(h_ref->GetMaximumBin());
@@ -37,9 +50,16 @@ void Zsiga()
         TH1D *h = new TH1D(hname, "", 1000, 0, 3000);
 
         // 填充能量沉积
-        tree->Draw(Form("Edep_sum>>%s", hname.Data()),
-                   cut,
-                   "goff");
+        Long64_t entries =
+            tree->Draw(Form("Edep_sum>>%s", hname.Data()),
+                       cut,
+                       "goff");
+
+        if (entries < min_entries)
+        {
+            delete h;
+            continue;
+        }
 
         double Edep_peak =
             h->GetBinCenter(h->GetMaximumBin());
@@ -105,6 +125,7 @@ void Zsiga()
         // 输出
         std::cout
             << "Z = " << z
+            << "  Entries = " << entries
             << "  Mean = " << mean
             << " ± " << mean_err
             << "  Sigma = " << sigma
@@ -123,6 +144,12 @@ void Zsiga()
     // ====================================================
     // 画图
     // ====================================================
+
+    if (z_vec.empty())
+    {
+        std::cout << "No valid Z points found." << std::endl;
+        return;
+    }
 
     TCanvas *c1 =
         new TCanvas("c1",
