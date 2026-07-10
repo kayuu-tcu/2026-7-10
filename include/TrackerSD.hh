@@ -74,6 +74,7 @@ class TrackerSD : public G4VSensitiveDetector
     G4int fEventParticleA;
     G4int fEventQEnter;
     G4int fEventQExit;
+    G4int fEventInitialQ;
     G4int fEventNChargeChanges;
     G4String fEventParticleName;
     G4bool fHasRecordedEnter;

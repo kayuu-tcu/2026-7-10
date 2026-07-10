@@ -158,7 +158,8 @@ void DetectorConstruction::DefineMaterials()
 {
 
   G4NistManager* nistManager = G4NistManager::Instance();
-  nistManager->FindOrBuildMaterial("G4_AIR");
+  // nistManager->FindOrBuildMaterial("G4_AIR");
+  nistManager->FindOrBuildMaterial("G4_Galactic");
   G4double density_P10 = 1.5632 * mg / cm3;
   G4double density_Xe = 2.86 * mg / cm3; 
   G4double temperature = 293.15 * kelvin;
@@ -206,7 +207,8 @@ fICMaterial = Xe;
 
 G4VPhysicalVolume* DetectorConstruction::DefineVolumes()
 {
-  G4Material* air = G4Material::GetMaterial("G4_AIR");
+  // G4Material* air = G4Material::GetMaterial("G4_AIR");
+  G4Material* vacuum = G4Material::GetMaterial("G4_Galactic");
 // World
 G4double worldSize = 1.2 * std::max({fICsizeX, fICsizeY, fICsizeZ});
 G4GeometryManager::GetInstance()->SetWorldMaximumExtent(worldSize);
@@ -215,7 +217,7 @@ auto worldS = new G4Box("World",
                           worldSize / 2,
                           worldSize / 2);
   auto worldLV = new G4LogicalVolume(worldS,
-                                     air,
+                                     vacuum,
                                      "World");
 auto worldPV = new G4PVPlacement(nullptr,
                                    G4ThreeVector(),
@@ -241,9 +243,41 @@ new G4PVPlacement(nullptr,
                     false,
                     0,
                     fCheckOverlaps);
+  if(fDetectorName == "YoshiP10" || fDetectorName == "YoshiXe"){
+    G4Material* kapton = G4Material::GetMaterial("Kapton", false);
+    if(!kapton) {
+      kapton = G4Material::GetMaterial("G4_KAPTON", false);
+    }
+    if(!kapton) {
+      kapton = G4NistManager::Instance()->FindOrBuildMaterial("G4_KAPTON");
+    }
+
+    auto solidKaptonWindow = new G4Tubs("YoshiUpstreamKaptonWindowSolid",
+                                        0.0,
+                                        35.0 * mm,
+                                        0.5 * 77.0 * um,
+                                        0.0,
+                                        360.0 * deg);
+    auto logicKaptonWindow = new G4LogicalVolume(solidKaptonWindow,
+                                                 kapton,
+                                                 "YoshiUpstreamKaptonWindowLV");
+    new G4PVPlacement(nullptr,
+                      G4ThreeVector(0.0, 0.0, -0.5 * fICsizeZ - 0.5 * 77.0 * um),
+                      logicKaptonWindow,
+                      "YoshiUpstreamKaptonWindowPV",
+                      worldLV,
+                      false,
+                      0,
+                      fCheckOverlaps);
+  }
   // Cylinder
   if(fDetectorName == "F3" || fDetectorName == "F7" || fDetectorName == "YoshiP10" || fDetectorName == "YoshiXe" || fDetectorName == "F8"){
 G4double firstPosZ = -fCylLength / 2.0 + fSegmentLength / 2.0;
+if(fDetectorName == "YoshiP10" || fDetectorName == "YoshiXe"){
+  // Yoshi geometry: active SD starts 16 mm downstream of the upstream Kapton
+  // window/IC face, giving 16 + 480 + 104 = 600 mm along z.
+  firstPosZ = -0.5 * fICsizeZ + 16.0 * mm + 0.5 * fSegmentLength;
+}
   G4double halfSegmentLen = 0.5 * fSegmentLength;
   G4VisAttributes segmentVisAtt(G4Colour::Yellow());
    for (G4int copyNo = 0; copyNo < fNbOfSegments; copyNo++) {

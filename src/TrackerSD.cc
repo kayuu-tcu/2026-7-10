@@ -59,6 +59,7 @@ TrackerSD::TrackerSD(const G4String& name, const G4String& hitsCollectionName, E
     fEventParticleA(0),
     fEventQEnter(-1),
     fEventQExit(-1),
+    fEventInitialQ(-1),
     fEventNChargeChanges(0),
     fEventParticleName(""),
     fFirstStepInEvent(true)
@@ -81,6 +82,7 @@ void TrackerSD::Initialize(G4HCofThisEvent* hce)
   fEventParticleA = 0;
   fEventQEnter = -1;
   fEventQExit = -1;
+  fEventInitialQ = -1;
   fEventNChargeChanges = 0;
   fEventParticleName = "";
   fFirstStepInEvent = true;
@@ -128,6 +130,7 @@ G4double edep = step->GetTotalEnergyDeposit();
   G4int nChargeChanges = 0;
   if (chargeInfo != nullptr) {
     currentQ = chargeInfo->GetCurrentQ();
+    fEventInitialQ = chargeInfo->GetInitialQ();
     nChargeChanges = chargeInfo->GetNChargeChanges();
   } else {
     currentQ = static_cast<G4int>(
@@ -259,6 +262,7 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
   hit->SetParticleName(fEventParticleName);
   hit->SetQEnter(fEventQEnter);
 hit->SetQExit(fEventQExit);
+hit->SetInitialQ(fEventInitialQ);
 hit->SetNChargeChanges(fEventNChargeChanges);
 // hit->SetEnterBeta(fEnterBetaSeg[fSegmentID]);
 // hit->SetEnterX(fEnterXSeg[fSegmentID]);

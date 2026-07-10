@@ -175,30 +175,13 @@ Created materials:
 
 ***** Table : Nb of materials = 6 *****
 
- Material:   G4_AIR    density:  1.205 mg/cm3  RadL: 303.921 m    Nucl.Int.Length: 710.095 m  
-                       Imean:  85.700 eV   temperature: 293.15 K  pressure:   1.00 atm
+ Material: G4_Galactic    density:  0.000 mg/cm3  RadL: 204310098.490 pc   Nucl.Int.Length: 3240.779 pc 
+                       Imean:  21.800 eV   temperature:   2.73 K  pressure:   0.00 atm
 
-   --->  Element: C (C)   Z =  6.0   N =    12   A = 12.011 g/mole
-         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance: 98.930 %
-         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:  1.070 %
-          ElmMassFraction:   0.01 %  ElmAbundance   0.02 % 
-
-   --->  Element: N (N)   Z =  7.0   N =    14   A = 14.007 g/mole
-         --->  Isotope:   N14   Z =  7   N =  14   A =  14.00 g/mole   abundance: 99.632 %
-         --->  Isotope:   N15   Z =  7   N =  15   A =  15.00 g/mole   abundance:  0.368 %
-          ElmMassFraction:  75.53 %  ElmAbundance  78.44 % 
-
-   --->  Element: O (O)   Z =  8.0   N =    16   A = 15.999 g/mole
-         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance: 99.757 %
-         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:  0.038 %
-         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:  0.205 %
-          ElmMassFraction:  23.18 %  ElmAbundance  21.07 % 
-
-   --->  Element: Ar (Ar)   Z = 18.0   N =    40   A = 39.948 g/mole
-         --->  Isotope:  Ar36   Z = 18   N =  36   A =  35.97 g/mole   abundance:  0.337 %
-         --->  Isotope:  Ar38   Z = 18   N =  38   A =  37.96 g/mole   abundance:  0.063 %
-         --->  Isotope:  Ar40   Z = 18   N =  40   A =  39.96 g/mole   abundance: 99.600 %
-          ElmMassFraction:   1.28 %  ElmAbundance   0.47 % 
+   --->  Element: H (H)   Z =  1.0   N =     1   A =  1.008 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance: 99.989 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:  0.011 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
 
 
  Material:      P10    density:  1.275 mg/cm3  RadL: 162.752 m    Nucl.Int.Length: 854.904 m  
@@ -289,6 +272,7 @@ Created materials:
 
 
 Checking overlaps for volume physIC:0 (G4Box) ... OK! 
+Checking overlaps for volume YoshiUpstreamKaptonWindowPV:0 (G4Tubs) ... OK! 
 Checking overlaps for volume SegmentPV_0:0 (G4Tubs) ... OK! 
 Checking overlaps for volume SegmentPV_1:1 (G4Tubs) ... OK! 
 Checking overlaps for volume SegmentPV_2:2 (G4Tubs) ... OK! 
@@ -873,69 +857,6 @@ G4VDecayChannel::FillDaughters() - [ eta_prime ]0:omega is not defined !!
 --> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
 =========================================================================
 
-G4WT2 > /run/verbose 2
-G4WT2 > /process/verbose 0
-G4WT2 > /run/initialize 
-G4WT2 > /run/physicsModified 
-G4WT2 > /control/verbose 2
-G4WT2 > /run/verbose 2
-G4WT2 > /process/verbose 0
-G4WT2 > /run/initialize 
-G4WT2 > /run/physicsModified 
-G4WT24 > /run/verbose 2
-G4WT24 > /process/verbose 0
-G4WT24 > /run/initialize 
-G4WT24 > /run/physicsModified 
-G4WT24 > /control/verbose 2
-G4WT24 > /run/verbose 2
-G4WT24 > /process/verbose 0
-G4WT24 > /run/initialize 
-G4WT24 > /run/physicsModified 
-G4WT8 > /run/verbose 2
-G4WT8 > /process/verbose 0
-G4WT8 > /run/initialize 
-G4WT8 > /run/physicsModified 
-G4WT8 > /control/verbose 2
-G4WT8 > /run/verbose 2
-G4WT8 > /process/verbose 0
-G4WT8 > /run/initialize 
-G4WT8 > /run/physicsModified 
-G4WT30 > /run/verbose 2
-G4WT30 > /process/verbose 0
-G4WT30 > /run/initialize 
-G4WT30 > /run/physicsModified 
-G4WT30 > /control/verbose 2
-G4WT30 > /run/verbose 2
-G4WT30 > /process/verbose 0
-G4WT30 > /run/initialize 
-G4WT30 > /run/physicsModified 
-G4WT19 > /run/verbose 2
-G4WT19 > /process/verbose 0
-G4WT19 > /run/initialize 
-G4WT19 > /run/physicsModified 
-G4WT19 > /control/verbose 2
-G4WT19 > /run/verbose 2
-G4WT19 > /process/verbose 0
-G4WT19 > /run/initialize 
-G4WT19 > /run/physicsModified 
-G4WT14 > /run/verbose 2
-G4WT14 > /process/verbose 0
-G4WT14 > /run/initialize 
-G4WT14 > /run/physicsModified 
-G4WT14 > /control/verbose 2
-G4WT14 > /run/verbose 2
-G4WT14 > /process/verbose 0
-G4WT14 > /run/initialize 
-G4WT14 > /run/physicsModified 
-G4WT13 > /run/verbose 2
-G4WT13 > /process/verbose 0
-G4WT13 > /run/initialize 
-G4WT13 > /run/physicsModified 
-G4WT13 > /control/verbose 2
-G4WT13 > /run/verbose 2
-G4WT13 > /process/verbose 0
-G4WT13 > /run/initialize 
-G4WT13 > /run/physicsModified 
 G4WT6 > /run/verbose 2
 G4WT6 > /process/verbose 0
 G4WT6 > /run/initialize 
@@ -945,105 +866,6 @@ G4WT6 > /run/verbose 2
 G4WT6 > /process/verbose 0
 G4WT6 > /run/initialize 
 G4WT6 > /run/physicsModified 
-G4WT7 > /run/verbose 2
-G4WT7 > /process/verbose 0
-G4WT7 > /run/initialize 
-G4WT7 > /run/physicsModified 
-G4WT7 > /control/verbose 2
-G4WT7 > /run/verbose 2
-G4WT7 > /process/verbose 0
-G4WT7 > /run/initialize 
-G4WT7 > /run/physicsModified 
-G4WT21 > /run/verbose 2
-G4WT21 > /process/verbose 0
-G4WT21 > /run/initialize 
-G4WT21 > /run/physicsModified 
-G4WT21 > /control/verbose 2
-G4WT21 > /run/verbose 2
-G4WT21 > /process/verbose 0
-G4WT21 > /run/initialize 
-G4WT21 > /run/physicsModified 
-G4WT12 > /run/verbose 2
-G4WT12 > /process/verbose 0
-G4WT12 > /run/initialize 
-G4WT12 > /run/physicsModified 
-G4WT12 > /control/verbose 2
-G4WT12 > /run/verbose 2
-G4WT12 > /process/verbose 0
-G4WT12 > /run/initialize 
-G4WT12 > /run/physicsModified 
-G4WT4 > /run/verbose 2
-G4WT4 > /process/verbose 0
-G4WT4 > /run/initialize 
-G4WT4 > /run/physicsModified 
-G4WT4 > /control/verbose 2
-G4WT4 > /run/verbose 2
-G4WT4 > /process/verbose 0
-G4WT4 > /run/initialize 
-G4WT4 > /run/physicsModified 
-G4WT26 > /run/verbose 2
-G4WT26 > /process/verbose 0
-G4WT26 > /run/initialize 
-G4WT26 > /run/physicsModified 
-G4WT26 > /control/verbose 2
-G4WT26 > /run/verbose 2
-G4WT26 > /process/verbose 0
-G4WT26 > /run/initialize 
-G4WT26 > /run/physicsModified 
-G4WT23 > /run/verbose 2
-G4WT23 > /process/verbose 0
-G4WT23 > /run/initialize 
-G4WT23 > /run/physicsModified 
-G4WT23 > /control/verbose 2
-G4WT23 > /run/verbose 2
-G4WT23 > /process/verbose 0
-G4WT23 > /run/initialize 
-G4WT23 > /run/physicsModified 
-G4WT5 > /run/verbose 2
-G4WT5 > /process/verbose 0
-G4WT5 > /run/initialize 
-G4WT5 > /run/physicsModified 
-G4WT5 > /control/verbose 2
-G4WT5 > /run/verbose 2
-G4WT5 > /process/verbose 0
-G4WT5 > /run/initialize 
-G4WT5 > /run/physicsModified 
-G4WT22 > /run/verbose 2
-G4WT22 > /process/verbose 0
-G4WT22 > /run/initialize 
-G4WT22 > /run/physicsModified 
-G4WT22 > /control/verbose 2
-G4WT22 > /run/verbose 2
-G4WT22 > /process/verbose 0
-G4WT22 > /run/initialize 
-G4WT22 > /run/physicsModified 
-G4WT10 > /run/verbose 2
-G4WT10 > /process/verbose 0
-G4WT10 > /run/initialize 
-G4WT10 > /run/physicsModified 
-G4WT10 > /control/verbose 2
-G4WT10 > /run/verbose 2
-G4WT10 > /process/verbose 0
-G4WT10 > /run/initialize 
-G4WT10 > /run/physicsModified 
-G4WT15 > /run/verbose 2
-G4WT15 > /process/verbose 0
-G4WT15 > /run/initialize 
-G4WT15 > /run/physicsModified 
-G4WT15 > /control/verbose 2
-G4WT15 > /run/verbose 2
-G4WT15 > /process/verbose 0
-G4WT15 > /run/initialize 
-G4WT15 > /run/physicsModified 
-G4WT31 > /run/verbose 2
-G4WT31 > /process/verbose 0
-G4WT31 > /run/initialize 
-G4WT31 > /run/physicsModified 
-G4WT31 > /control/verbose 2
-G4WT31 > /run/verbose 2
-G4WT31 > /process/verbose 0
-G4WT31 > /run/initialize 
-G4WT31 > /run/physicsModified 
 G4WT1 > /run/verbose 2
 G4WT1 > /process/verbose 0
 G4WT1 > /run/initialize 
@@ -1053,96 +875,15 @@ G4WT1 > /run/verbose 2
 G4WT1 > /process/verbose 0
 G4WT1 > /run/initialize 
 G4WT1 > /run/physicsModified 
-G4WT16 > /run/verbose 2
-G4WT16 > /process/verbose 0
-G4WT16 > /run/initialize 
-G4WT16 > /run/physicsModified 
-G4WT16 > /control/verbose 2
-G4WT16 > /run/verbose 2
-G4WT16 > /process/verbose 0
-G4WT16 > /run/initialize 
-G4WT16 > /run/physicsModified 
-G4WT9 > /run/verbose 2
-G4WT9 > /process/verbose 0
-G4WT9 > /run/initialize 
-G4WT9 > /run/physicsModified 
-G4WT9 > /control/verbose 2
-G4WT9 > /run/verbose 2
-G4WT9 > /process/verbose 0
-G4WT9 > /run/initialize 
-G4WT9 > /run/physicsModified 
-G4WT29 > /run/verbose 2
-G4WT29 > /process/verbose 0
-G4WT29 > /run/initialize 
-G4WT29 > /run/physicsModified 
-G4WT29 > /control/verbose 2
-G4WT29 > /run/verbose 2
-G4WT29 > /process/verbose 0
-G4WT29 > /run/initialize 
-G4WT29 > /run/physicsModified 
-G4WT27 > /run/verbose 2
-G4WT27 > /process/verbose 0
-G4WT27 > /run/initialize 
-G4WT27 > /run/physicsModified 
-G4WT27 > /control/verbose 2
-G4WT27 > /run/verbose 2
-G4WT27 > /process/verbose 0
-G4WT27 > /run/initialize 
-G4WT27 > /run/physicsModified 
-G4WT25 > /run/verbose 2
-G4WT25 > /process/verbose 0
-G4WT25 > /run/initialize 
-G4WT25 > /run/physicsModified 
-G4WT25 > /control/verbose 2
-G4WT25 > /run/verbose 2
-G4WT25 > /process/verbose 0
-G4WT25 > /run/initialize 
-G4WT25 > /run/physicsModified 
-G4WT3 > /run/verbose 2
-G4WT3 > /process/verbose 0
-G4WT3 > /run/initialize 
-G4WT3 > /run/physicsModified 
-G4WT3 > /control/verbose 2
-G4WT3 > /run/verbose 2
-G4WT3 > /process/verbose 0
-G4WT3 > /run/initialize 
-G4WT3 > /run/physicsModified 
-G4WT20 > /run/verbose 2
-G4WT20 > /process/verbose 0
-G4WT20 > /run/initialize 
-G4WT20 > /run/physicsModified 
-G4WT20 > /control/verbose 2
-G4WT20 > /run/verbose 2
-G4WT20 > /process/verbose 0
-G4WT20 > /run/initialize 
-G4WT20 > /run/physicsModified 
-G4WT17 > /run/verbose 2
-G4WT17 > /process/verbose 0
-G4WT17 > /run/initialize 
-G4WT17 > /run/physicsModified 
-G4WT17 > /control/verbose 2
-G4WT17 > /run/verbose 2
-G4WT17 > /process/verbose 0
-G4WT17 > /run/initialize 
-G4WT17 > /run/physicsModified 
-G4WT11 > /run/verbose 2
-G4WT11 > /process/verbose 0
-G4WT11 > /run/initialize 
-G4WT11 > /run/physicsModified 
-G4WT11 > /control/verbose 2
-G4WT11 > /run/verbose 2
-G4WT11 > /process/verbose 0
-G4WT11 > /run/initialize 
-G4WT11 > /run/physicsModified 
-G4WT18 > /run/verbose 2
-G4WT18 > /process/verbose 0
-G4WT18 > /run/initialize 
-G4WT18 > /run/physicsModified 
-G4WT18 > /control/verbose 2
-G4WT18 > /run/verbose 2
-G4WT18 > /process/verbose 0
-G4WT18 > /run/initialize 
-G4WT18 > /run/physicsModified 
+G4WT5 > /run/verbose 2
+G4WT5 > /process/verbose 0
+G4WT5 > /run/initialize 
+G4WT5 > /run/physicsModified 
+G4WT5 > /control/verbose 2
+G4WT5 > /run/verbose 2
+G4WT5 > /process/verbose 0
+G4WT5 > /run/initialize 
+G4WT5 > /run/physicsModified 
 G4WT0 > /run/verbose 2
 G4WT0 > /process/verbose 0
 G4WT0 > /run/initialize 
@@ -1152,6 +893,87 @@ G4WT0 > /run/verbose 2
 G4WT0 > /process/verbose 0
 G4WT0 > /run/initialize 
 G4WT0 > /run/physicsModified 
+G4WT19 > /run/verbose 2
+G4WT19 > /process/verbose 0
+G4WT19 > /run/initialize 
+G4WT19 > /run/physicsModified 
+G4WT19 > /control/verbose 2
+G4WT19 > /run/verbose 2
+G4WT19 > /process/verbose 0
+G4WT19 > /run/initialize 
+G4WT19 > /run/physicsModified 
+G4WT23 > /run/verbose 2
+G4WT23 > /process/verbose 0
+G4WT23 > /run/initialize 
+G4WT23 > /run/physicsModified 
+G4WT23 > /control/verbose 2
+G4WT23 > /run/verbose 2
+G4WT23 > /process/verbose 0
+G4WT23 > /run/initialize 
+G4WT23 > /run/physicsModified 
+G4WT14 > /run/verbose 2
+G4WT14 > /process/verbose 0
+G4WT14 > /run/initialize 
+G4WT14 > /run/physicsModified 
+G4WT14 > /control/verbose 2
+G4WT14 > /run/verbose 2
+G4WT14 > /process/verbose 0
+G4WT14 > /run/initialize 
+G4WT14 > /run/physicsModified 
+G4WT20 > /run/verbose 2
+G4WT20 > /process/verbose 0
+G4WT20 > /run/initialize 
+G4WT20 > /run/physicsModified 
+G4WT20 > /control/verbose 2
+G4WT20 > /run/verbose 2
+G4WT20 > /process/verbose 0
+G4WT20 > /run/initialize 
+G4WT20 > /run/physicsModified 
+G4WT16 > /run/verbose 2
+G4WT16 > /process/verbose 0
+G4WT16 > /run/initialize 
+G4WT16 > /run/physicsModified 
+G4WT16 > /control/verbose 2
+G4WT16 > /run/verbose 2
+G4WT16 > /process/verbose 0
+G4WT16 > /run/initialize 
+G4WT16 > /run/physicsModified 
+G4WT22 > /run/verbose 2
+G4WT22 > /process/verbose 0
+G4WT22 > /run/initialize 
+G4WT22 > /run/physicsModified 
+G4WT22 > /control/verbose 2
+G4WT22 > /run/verbose 2
+G4WT22 > /process/verbose 0
+G4WT22 > /run/initialize 
+G4WT22 > /run/physicsModified 
+G4WT12 > /run/verbose 2
+G4WT12 > /process/verbose 0
+G4WT12 > /run/initialize 
+G4WT12 > /run/physicsModified 
+G4WT12 > /control/verbose 2
+G4WT12 > /run/verbose 2
+G4WT12 > /process/verbose 0
+G4WT12 > /run/initialize 
+G4WT12 > /run/physicsModified 
+G4WT18 > /run/verbose 2
+G4WT18 > /process/verbose 0
+G4WT18 > /run/initialize 
+G4WT18 > /run/physicsModified 
+G4WT18 > /control/verbose 2
+G4WT18 > /run/verbose 2
+G4WT18 > /process/verbose 0
+G4WT18 > /run/initialize 
+G4WT18 > /run/physicsModified 
+G4WT21 > /run/verbose 2
+G4WT21 > /process/verbose 0
+G4WT21 > /run/initialize 
+G4WT21 > /run/physicsModified 
+G4WT21 > /control/verbose 2
+G4WT21 > /run/verbose 2
+G4WT21 > /process/verbose 0
+G4WT21 > /run/initialize 
+G4WT21 > /run/physicsModified 
 G4WT28 > /run/verbose 2
 G4WT28 > /process/verbose 0
 G4WT28 > /run/initialize 
@@ -1161,9 +983,171 @@ G4WT28 > /run/verbose 2
 G4WT28 > /process/verbose 0
 G4WT28 > /run/initialize 
 G4WT28 > /run/physicsModified 
+G4WT8 > /run/verbose 2
+G4WT8 > /process/verbose 0
+G4WT8 > /run/initialize 
+G4WT8 > /run/physicsModified 
+G4WT8 > /control/verbose 2
+G4WT8 > /run/verbose 2
+G4WT8 > /process/verbose 0
+G4WT8 > /run/initialize 
+G4WT8 > /run/physicsModified 
+G4WT10 > /run/verbose 2
+G4WT10 > /process/verbose 0
+G4WT10 > /run/initialize 
+G4WT10 > /run/physicsModified 
+G4WT10 > /control/verbose 2
+G4WT10 > /run/verbose 2
+G4WT10 > /process/verbose 0
+G4WT10 > /run/initialize 
+G4WT10 > /run/physicsModified 
+G4WT29 > /run/verbose 2
+G4WT29 > /process/verbose 0
+G4WT29 > /run/initialize 
+G4WT29 > /run/physicsModified 
+G4WT29 > /control/verbose 2
+G4WT29 > /run/verbose 2
+G4WT29 > /process/verbose 0
+G4WT29 > /run/initialize 
+G4WT29 > /run/physicsModified 
+G4WT15 > /run/verbose 2
+G4WT15 > /process/verbose 0
+G4WT15 > /run/initialize 
+G4WT15 > /run/physicsModified 
+G4WT15 > /control/verbose 2
+G4WT15 > /run/verbose 2
+G4WT15 > /process/verbose 0
+G4WT15 > /run/initialize 
+G4WT15 > /run/physicsModified 
+G4WT11 > /run/verbose 2
+G4WT11 > /process/verbose 0
+G4WT11 > /run/initialize 
+G4WT11 > /run/physicsModified 
+G4WT11 > /control/verbose 2
+G4WT11 > /run/verbose 2
+G4WT11 > /process/verbose 0
+G4WT11 > /run/initialize 
+G4WT11 > /run/physicsModified 
+G4WT24 > /run/verbose 2
+G4WT24 > /process/verbose 0
+G4WT24 > /run/initialize 
+G4WT24 > /run/physicsModified 
+G4WT24 > /control/verbose 2
+G4WT24 > /run/verbose 2
+G4WT24 > /process/verbose 0
+G4WT24 > /run/initialize 
+G4WT24 > /run/physicsModified 
+G4WT7 > /run/verbose 2
+G4WT7 > /process/verbose 0
+G4WT7 > /run/initialize 
+G4WT7 > /run/physicsModified 
+G4WT7 > /control/verbose 2
+G4WT7 > /run/verbose 2
+G4WT7 > /process/verbose 0
+G4WT7 > /run/initialize 
+G4WT7 > /run/physicsModified 
+G4WT4 > /run/verbose 2
+G4WT4 > /process/verbose 0
+G4WT4 > /run/initialize 
+G4WT4 > /run/physicsModified 
+G4WT4 > /control/verbose 2
+G4WT4 > /run/verbose 2
+G4WT4 > /process/verbose 0
+G4WT4 > /run/initialize 
+G4WT4 > /run/physicsModified 
+G4WT25 > /run/verbose 2
+G4WT25 > /process/verbose 0
+G4WT25 > /run/initialize 
+G4WT25 > /run/physicsModified 
+G4WT25 > /control/verbose 2
+G4WT25 > /run/verbose 2
+G4WT25 > /process/verbose 0
+G4WT25 > /run/initialize 
+G4WT25 > /run/physicsModified 
+G4WT26 > /run/verbose 2
+G4WT26 > /process/verbose 0
+G4WT26 > /run/initialize 
+G4WT26 > /run/physicsModified 
+G4WT26 > /control/verbose 2
+G4WT26 > /run/verbose 2
+G4WT26 > /process/verbose 0
+G4WT26 > /run/initialize 
+G4WT26 > /run/physicsModified 
+G4WT9 > /run/verbose 2
+G4WT9 > /process/verbose 0
+G4WT9 > /run/initialize 
+G4WT9 > /run/physicsModified 
+G4WT9 > /control/verbose 2
+G4WT9 > /run/verbose 2
+G4WT9 > /process/verbose 0
+G4WT9 > /run/initialize 
+G4WT9 > /run/physicsModified 
+G4WT27 > /run/verbose 2
+G4WT27 > /process/verbose 0
+G4WT27 > /run/initialize 
+G4WT27 > /run/physicsModified 
+G4WT27 > /control/verbose 2
+G4WT27 > /run/verbose 2
+G4WT27 > /process/verbose 0
+G4WT27 > /run/initialize 
+G4WT27 > /run/physicsModified 
+G4WT17 > /run/verbose 2
+G4WT17 > /process/verbose 0
+G4WT17 > /run/initialize 
+G4WT17 > /run/physicsModified 
+G4WT17 > /control/verbose 2
+G4WT17 > /run/verbose 2
+G4WT17 > /process/verbose 0
+G4WT17 > /run/initialize 
+G4WT17 > /run/physicsModified 
+G4WT2 > /run/verbose 2
+G4WT2 > /process/verbose 0
+G4WT2 > /run/initialize 
+G4WT2 > /run/physicsModified 
+G4WT2 > /control/verbose 2
+G4WT2 > /run/verbose 2
+G4WT2 > /process/verbose 0
+G4WT2 > /run/initialize 
+G4WT2 > /run/physicsModified 
+G4WT13 > /run/verbose 2
+G4WT13 > /process/verbose 0
+G4WT13 > /run/initialize 
+G4WT13 > /run/physicsModified 
+G4WT13 > /control/verbose 2
+G4WT13 > /run/verbose 2
+G4WT13 > /process/verbose 0
+G4WT13 > /run/initialize 
+G4WT13 > /run/physicsModified 
+G4WT31 > /run/verbose 2
+G4WT31 > /process/verbose 0
+G4WT31 > /run/initialize 
+G4WT31 > /run/physicsModified 
+G4WT31 > /control/verbose 2
+G4WT31 > /run/verbose 2
+G4WT31 > /process/verbose 0
+G4WT31 > /run/initialize 
+G4WT31 > /run/physicsModified 
+G4WT3 > /run/verbose 2
+G4WT3 > /process/verbose 0
+G4WT3 > /run/initialize 
+G4WT3 > /run/physicsModified 
+G4WT3 > /control/verbose 2
+G4WT3 > /run/verbose 2
+G4WT3 > /process/verbose 0
+G4WT3 > /run/initialize 
+G4WT3 > /run/physicsModified 
+G4WT30 > /run/verbose 2
+G4WT30 > /process/verbose 0
+G4WT30 > /run/initialize 
+G4WT30 > /run/physicsModified 
+G4WT30 > /control/verbose 2
+G4WT30 > /run/verbose 2
+G4WT30 > /process/verbose 0
+G4WT30 > /run/initialize 
+G4WT30 > /run/physicsModified 
 #/process/em/lowestElectronEnergy 100 eV
 /run/setCut 0.01 mm
-/run/beamOn 500000
+/run/beamOn 20000
 /run/physicsModified
 
 ### ===  Deexcitation model UAtomDeexcitation is activated for 1 region:
@@ -1174,7 +1158,7 @@ Region <DefaultRegionForTheWorld> --  -- appears in <World> world volume
  This region is in the mass world.
  Root logical volume(s) : World 
  Pointers : G4VUserRegionInformation[0], G4UserLimits[0], G4FastSimulationManager[0], G4UserSteppingAction[0]
- Materials : G4_AIR P10 
+ Materials : G4_Galactic P10 G4_KAPTON 
  Production cuts :   gamma 10 um      e- 10 um      e+ 10 um  proton 10 um 
 
 Region <DefaultRegionForParallelWorld> --  -- is not associated to any world.
@@ -1186,7 +1170,7 @@ Region <DefaultRegionForParallelWorld> --  -- is not associated to any world.
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
- Material : G4_AIR
+ Material : G4_Galactic
  Range cuts        :  gamma  10 um     e-  10 um     e+  10 um  proton 10 um 
  Energy thresholds :  gamma  990 eV     e-  990 eV     e+  990 eV  proton 1 keV
  Region(s) which use this couple : 
@@ -1196,6 +1180,13 @@ Index : 1     used in the geometry : Yes
  Material : P10
  Range cuts        :  gamma  10 um     e-  10 um     e+  10 um  proton 10 um 
  Energy thresholds :  gamma  990 eV     e-  990 eV     e+  990 eV  proton 1 keV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 2     used in the geometry : Yes
+ Material : G4_KAPTON
+ Range cuts        :  gamma  10 um     e-  10 um     e+  10 um  proton 10 um 
+ Energy thresholds :  gamma  990 eV     e-  21.3152 keV    e+  20.8693 keV proton 1 keV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
@@ -1211,114 +1202,134 @@ G4GeometryManager::ReportVoxelStats -- Voxel Statistics
     Voxelisation: top CPU users:
     Percent   Total CPU    System CPU       Memory  Volume
     -------   ----------   ----------     --------  ----------
+       0.00         0.00         0.00            0k World
        0.00         0.00         0.00            1k logicIC
 
     Voxelisation: top memory users:
     Percent     Memory      Heads    Nodes   Pointers    Total CPU    Volume
     -------   --------     ------   ------   --------   ----------    ----------
-     100.00          0k         1       11         12         0.00    logicIC
+      77.68          0k         1       11         12         0.00    logicIC
+      22.32          0k         1        2          4         0.00    World
 --------------------------------------------------------------------------------
 
 ### Run 0 starts.
-G4WT27 > /run/setCut 0.01 mm
-G4WT31 > /run/setCut 0.01 mm
-G4WT16 > /run/setCut 0.01 mm
-G4WT15 > /run/setCut 0.01 mm
-G4WT13 > /run/setCut 0.01 mm
-G4WT4 > /run/setCut 0.01 mm
-G4WT1 > /run/setCut 0.01 mm
-G4WT21 > /run/setCut 0.01 mm
-G4WT16 > /run/physicsModified 
 G4WT23 > /run/setCut 0.01 mm
-G4WT1 > /run/physicsModified 
-G4WT11 > /run/setCut 0.01 mm
-G4WT20 > /run/setCut 0.01 mm
-G4WT22 > /run/setCut 0.01 mm
-G4WT22 > /run/physicsModified 
-G4WT20 > /run/physicsModified 
-G4WT6 > /run/setCut 0.01 mm
-G4WT27 > /run/physicsModified 
-G4WT6 > /run/physicsModified 
-G4WT12 > /run/setCut 0.01 mm
+G4WT28 > /run/setCut 0.01 mm
 G4WT30 > /run/setCut 0.01 mm
+G4WT1 > /run/setCut 0.01 mm
+G4WT6 > /run/setCut 0.01 mm
+G4WT0 > /run/setCut 0.01 mm
+G4WT16 > /run/setCut 0.01 mm
+G4WT6 > /run/physicsModified 
+G4WT22 > /run/setCut 0.01 mm
+G4WT29 > /run/setCut 0.01 mm
+G4WT8 > /run/setCut 0.01 mm
+G4WT7 > /run/setCut 0.01 mm
+G4WT8 > /run/physicsModified 
+G4WT20 > /run/setCut 0.01 mm
+G4WT7 > /run/physicsModified 
 G4WT24 > /run/setCut 0.01 mm
+G4WT20 > /run/physicsModified 
+G4WT11 > /run/setCut 0.01 mm
+G4WT3 > /run/setCut 0.01 mm
+G4WT11 > /run/physicsModified 
+G4WT12 > /run/setCut 0.01 mm
+G4WT3 > /run/physicsModified 
+G4WT9 > /run/setCut 0.01 mm
 G4WT30 > /run/physicsModified 
-G4WT10 > /run/setCut 0.01 mm
-G4WT31 > /run/physicsModified 
-G4WT10 > /run/physicsModified 
+G4WT12 > /run/physicsModified 
+G4WT5 > /run/setCut 0.01 mm
+G4WT28 > /run/physicsModified 
+G4WT5 > /run/physicsModified 
+G4WT19 > /run/setCut 0.01 mm
+G4WT23 > /run/physicsModified 
+G4WT19 > /run/physicsModified 
+G4WT21 > /run/setCut 0.01 mm
 G4WT18 > /run/setCut 0.01 mm
 G4WT25 > /run/setCut 0.01 mm
 G4WT18 > /run/physicsModified 
-G4WT2 > /run/setCut 0.01 mm
-G4WT5 > /run/setCut 0.01 mm
-G4WT2 > /run/physicsModified 
-G4WT15 > /run/physicsModified 
-G4WT13 > /run/physicsModified 
-G4WT0 > /run/setCut 0.01 mm
-G4WT28 > /run/setCut 0.01 mm
-G4WT0 > /run/physicsModified 
-G4WT4 > /run/physicsModified 
-G4WT28 > /run/physicsModified 
 G4WT21 > /run/physicsModified 
-G4WT3 > /run/setCut 0.01 mm
-G4WT29 > /run/setCut 0.01 mm
-G4WT19 > /run/setCut 0.01 mm
-G4WT9 > /run/setCut 0.01 mm
-G4WT17 > /run/setCut 0.01 mm
-G4WT9 > /run/physicsModified 
-G4WT19 > /run/physicsModified 
-G4WT17 > /run/physicsModified 
-G4WT23 > /run/physicsModified 
-G4WT11 > /run/physicsModified 
-G4WT26 > /run/setCut 0.01 mm
-G4WT12 > /run/physicsModified 
-G4WT26 > /run/physicsModified 
-G4WT24 > /run/physicsModified 
-G4WT14 > /run/setCut 0.01 mm
+G4WT27 > /run/setCut 0.01 mm
 G4WT25 > /run/physicsModified 
+G4WT17 > /run/setCut 0.01 mm
+G4WT13 > /run/setCut 0.01 mm
+G4WT15 > /run/setCut 0.01 mm
+G4WT14 > /run/setCut 0.01 mm
+G4WT15 > /run/physicsModified 
+G4WT1 > /run/physicsModified 
 G4WT14 > /run/physicsModified 
-G4WT5 > /run/physicsModified 
-G4WT3 > /run/physicsModified 
+G4WT26 > /run/setCut 0.01 mm
+G4WT4 > /run/setCut 0.01 mm
+G4WT22 > /run/physicsModified 
+G4WT16 > /run/physicsModified 
+G4WT2 > /run/setCut 0.01 mm
+G4WT0 > /run/physicsModified 
 G4WT29 > /run/physicsModified 
-G4WT8 > /run/setCut 0.01 mm
-G4WT7 > /run/setCut 0.01 mm
-G4WT7 > /run/physicsModified 
-G4WT8 > /run/physicsModified 
+G4WT24 > /run/physicsModified 
+G4WT31 > /run/setCut 0.01 mm
+G4WT9 > /run/physicsModified 
+G4WT31 > /run/physicsModified 
+G4WT27 > /run/physicsModified 
+G4WT13 > /run/physicsModified 
+G4WT17 > /run/physicsModified 
+G4WT10 > /run/setCut 0.01 mm
+G4WT4 > /run/physicsModified 
+G4WT10 > /run/physicsModified 
+G4WT26 > /run/physicsModified 
+G4WT2 > /run/physicsModified 
 
 ============================================================================================
---> G4TaskRunManager::CreateAndStartWorkers() --> Creating 707 tasks with 707 events/task...
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 141 tasks with 141 events/task...
 ============================================================================================
 
-G4WT5 > ### Run 0 starts on worker thread 5.
-G4WT5 > --> Event 0 starts with initial seeds (13049039,61775110).
-G4WT1 > ### Run 0 starts on worker thread 1.
-G4WT8 > ### Run 0 starts on worker thread 8.
-G4WT7 > ### Run 0 starts on worker thread 7.
 G4WT2 > ### Run 0 starts on worker thread 2.
-G4WT20 > ### Run 0 starts on worker thread 20.
-G4WT11 > ### Run 0 starts on worker thread 11.
-G4WT27 > ### Run 0 starts on worker thread 27.
-G4WT13 > ### Run 0 starts on worker thread 13.
-G4WT16 > ### Run 0 starts on worker thread 16.
-G4WT3 > ### Run 0 starts on worker thread 3.
-G4WT24 > ### Run 0 starts on worker thread 24.
 G4WT26 > ### Run 0 starts on worker thread 26.
+G4WT2 > --> Event 0 starts with initial seeds (13049039,61775110).
+G4WT24 > ### Run 0 starts on worker thread 24.
+G4WT22 > ### Run 0 starts on worker thread 22.
+G4WT16 > ### Run 0 starts on worker thread 16.
 G4WT15 > ### Run 0 starts on worker thread 15.
 G4WT17 > ### Run 0 starts on worker thread 17.
-G4WT30 > ### Run 0 starts on worker thread 30.
-G4WT25 > ### Run 0 starts on worker thread 25.
-G4WT28 > ### Run 0 starts on worker thread 28.
-G4WT4 > ### Run 0 starts on worker thread 4.
-G4WT9 > ### Run 0 starts on worker thread 9.
 G4WT0 > ### Run 0 starts on worker thread 0.
-G4WT6 > ### Run 0 starts on worker thread 6.
 G4WT19 > ### Run 0 starts on worker thread 19.
-G4WT18 > ### Run 0 starts on worker thread 18.
-G4WT31 > ### Run 0 starts on worker thread 31.
-G4WT22 > ### Run 0 starts on worker thread 22.
-G4WT23 > ### Run 0 starts on worker thread 23.
+G4WT6 > ### Run 0 starts on worker thread 6.
 G4WT10 > ### Run 0 starts on worker thread 10.
-G4WT12 > ### Run 0 starts on worker thread 12.
-G4WT21 > ### Run 0 starts on worker thread 21.
-G4WT29 > ### Run 0 starts on worker thread 29.
+G4WT13 > ### Run 0 starts on worker thread 13.
+G4WT5 > ### Run 0 starts on worker thread 5.
+G4WT31 > ### Run 0 starts on worker thread 31.
+G4WT9 > ### Run 0 starts on worker thread 9.
+G4WT30 > ### Run 0 starts on worker thread 30.
 G4WT14 > ### Run 0 starts on worker thread 14.
+G4WT8 > ### Run 0 starts on worker thread 8.
+G4WT21 > ### Run 0 starts on worker thread 21.
+G4WT4 > ### Run 0 starts on worker thread 4.
+G4WT27 > ### Run 0 starts on worker thread 27.
+G4WT28 > ### Run 0 starts on worker thread 28.
+G4WT29 > ### Run 0 starts on worker thread 29.
+G4WT3 > ### Run 0 starts on worker thread 3.
+G4WT7 > ### Run 0 starts on worker thread 7.
+G4WT25 > ### Run 0 starts on worker thread 25.
+G4WT1 > ### Run 0 starts on worker thread 1.
+G4WT12 > ### Run 0 starts on worker thread 12.
+G4WT11 > ### Run 0 starts on worker thread 11.
+G4WT18 > ### Run 0 starts on worker thread 18.
+G4WT23 > ### Run 0 starts on worker thread 23.
+G4WT20 > ### Run 0 starts on worker thread 20.
+G4WT0 > --> Event 1000 starts with initial seeds (32766986,29233990).
+G4WT9 > --> Event 2000 starts with initial seeds (49764252,54850316).
+G4WT28 > --> Event 3000 starts with initial seeds (74171463,44032866).
+G4WT18 > --> Event 4000 starts with initial seeds (66846944,33828183).
+G4WT1 > --> Event 5000 starts with initial seeds (8383287,34842104).
+G4WT0 > --> Event 6000 starts with initial seeds (99382317,80379040).
+G4WT6 > --> Event 7000 starts with initial seeds (79437796,16414614).
+G4WT21 > --> Event 8000 starts with initial seeds (15511632,88960611).
+G4WT9 > --> Event 9000 starts with initial seeds (38426545,76991870).
+G4WT7 > --> Event 11000 starts with initial seeds (52982482,35497013).
+G4WT6 > --> Event 12000 starts with initial seeds (28159963,21736124).
+G4WT17 > --> Event 13000 starts with initial seeds (96495211,49873347).
+G4WT0 > --> Event 10000 starts with initial seeds (75288026,11217150).
+G4WT18 > --> Event 14000 starts with initial seeds (25782783,69800665).
+G4WT14 > --> Event 15000 starts with initial seeds (1198049,16385819).
+G4WT15 > --> Event 16000 starts with initial seeds (71729055,41174554).
+G4WT12 > --> Event 17000 starts with initial seeds (41945156,82522603).
+G4WT8 > --> Event 18000 starts with initial seeds (46908614,37422716).

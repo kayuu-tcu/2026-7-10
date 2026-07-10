@@ -30,6 +30,7 @@ class SteppingAction : public G4UserSteppingAction
                              const G4Material* material);
 
     static G4bool IsInSensitiveDetector(const G4Step* step);
+    static G4bool IsInChargeExchangeRegion(const G4Step* step);
     static G4int RoundChargeToInteger(G4double charge);
 
     ChargeStateTable fChargeStateTable;

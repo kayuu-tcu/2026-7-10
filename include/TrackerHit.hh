@@ -77,6 +77,7 @@ public:
     void SetEnterY(G4double y) { fEnterY = y; }
     void SetQEnter(G4int q) { fQEnter = q; }
     void SetQExit(G4int q) { fQExit = q; }
+    void SetInitialQ(G4int q) { fInitialQ = q; }
     void SetNChargeChanges(G4int n) { fNChargeChanges = n; }
 
     // Get methods
@@ -100,6 +101,7 @@ public:
     G4double GetEnterY() const { return fEnterY; }
         G4int GetQEnter() const { return fQEnter; }
     G4int GetQExit() const { return fQExit; }
+    G4int GetInitialQ() const { return fInitialQ; }
     G4int GetNChargeChanges() const { return fNChargeChanges; }
 
 private:
@@ -123,6 +125,7 @@ private:
     G4double fEnterY = 0.;
     G4int fQEnter = -1;
     G4int fQExit = -1;
+    G4int fInitialQ = -1;
     G4int fNChargeChanges = 0;
 };
 
@@ -158,4 +161,3 @@ inline G4bool TrackerHit::operator==(const TrackerHit& right) const
 }  // namespace B2
 
 #endif
-

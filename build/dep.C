@@ -1,7 +1,7 @@
 void dep()
 {
 
-TFile* f = TFile::Open("Edeposit_F3_250MeV_PreQ.root");
+TFile* f = TFile::Open("EdepositF3_135Xe.root");
 TTree* tree = (TTree*)f->Get("tree");
 TCut Z = "Z == 26";
 TCut A = "A == 57";
@@ -14,15 +14,15 @@ tree->SetAlias("e_Edep_sum","ElecEdep0 + ElecEdep1 + ElecEdep2 + ElecEdep3 + Ele
 //tree->Draw("Edep_sum>>h(1000, 0, 1000)");
 //tree->Draw("Edep2>>h(1000, 0, 100)");
 //tree->Draw("IonEdep_sum>>h(1000, 0, 500)");
-//tree->Draw("Edep_sum>>h(1000, 100, 300)");
+tree->Draw("Edep_sum>>h(1000, 800, 1000)");
 //tree->Draw("Edep0:Edep4>>h(1000,15, 60, 1000, 15, 60)","","COLZ");
-tree->Print();
-//tree->Scan("Z");
+//tree->Print();
+//tree->Scan("QEnter0");
 //tree->Draw("EnterX5:EnterY5>>h(1000, -1, 1, 1000, -1, 1)","","COLZ");
 //tree->Draw("EnterBeta0:EnterBeta3>>h(1000, 0.62, 0.623, 1000, 0.622, 0.624)","","COLZ");
 //tree->Draw("EnterBeta4:Edep4>>h(1000, 20, 30, 1000, 0.620, 0.622)","","COLZ");
 //tree->Draw("tof");
-//tree->Draw("Z>>h(100, 0, 61)");
+//tree->Draw("QEnter5>>h(100, 50, 55)");
 //tree->Draw("Z:N>>h(100, 0, 40, 100, 0, 40)","","COLZ");
 //tree->Draw("e_Init>>h(1000, 0.0001, 0.01)");
 //tree->Draw("EnterEnergy-ExitEnergy>>h(1000, 50, 1000)");

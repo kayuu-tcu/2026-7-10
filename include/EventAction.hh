@@ -53,6 +53,7 @@ public:
   G4int GetParticleZ() const { return Z; }
   G4int GetParticleA() const { return A; }
   G4double GetInitialEnergy() const { return InitialEnergy; }
+  G4int GetInitialQ() const { return fInitialQ; }
 
   // 分段访问（如果以后要用）
   G4double GetEdep(G4int i) const { return fEdepSeg[i]; }
@@ -86,6 +87,7 @@ G4bool particleInfoSet = false;
   std::vector<G4double> fElectronEdepSeg;
   std::vector<G4int> fQEnterSeg;
   std::vector<G4int> fQExitSeg;
+  G4int fInitialQ = -1;
   G4int fNChargeChanges = 0;
 };
 

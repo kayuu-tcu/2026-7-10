@@ -61,6 +61,8 @@ EventAction::~EventAction() {}
 void EventAction::BeginOfEventAction(const G4Event*)
 {
   // 每事件清零
+  fInitialQ = -1;
+  fNChargeChanges = 0;
   for (G4int i = 0; i < fTotalSegments; ++i) {
     fEdepSeg[i] = 0.;
     fIonEdepSeg[i] = 0.;
@@ -126,6 +128,9 @@ void EventAction::EndOfEventAction(const G4Event* event)
       // fEnterYSeg[segID] = hit->GetEnterY();
 
       // 记录电荷状态
+      if (fInitialQ < 0) {
+        fInitialQ = hit->GetInitialQ();
+      }
       fQEnterSeg[segID] = hit->GetQEnter();
       fQExitSeg[segID] = hit->GetQExit();
       if (hit->GetNChargeChanges() > fNChargeChanges) {
@@ -208,20 +213,21 @@ void EventAction::EndOfEventAction(const G4Event* event)
 
 analysisManager->FillNtupleDColumn(0, 23, InitialEnergy);
 
-analysisManager->FillNtupleIColumn(0, 24, fQEnterSeg[0]);
-  analysisManager->FillNtupleIColumn(0, 25, fQEnterSeg[1]);
-  analysisManager->FillNtupleIColumn(0, 26, fQEnterSeg[2]);
-  analysisManager->FillNtupleIColumn(0, 27, fQEnterSeg[3]);
-  analysisManager->FillNtupleIColumn(0, 28, fQEnterSeg[4]);
-  analysisManager->FillNtupleIColumn(0, 29, fQEnterSeg[5]);
-  analysisManager->FillNtupleIColumn(0, 30, fQExitSeg[0]);
-  analysisManager->FillNtupleIColumn(0, 31, fQExitSeg[1]);
-  analysisManager->FillNtupleIColumn(0, 32, fQExitSeg[2]);
-  analysisManager->FillNtupleIColumn(0, 33, fQExitSeg[3]);
-  analysisManager->FillNtupleIColumn(0, 34, fQExitSeg[4]);
-  analysisManager->FillNtupleIColumn(0, 35, fQExitSeg[5]);
+analysisManager->FillNtupleIColumn(0, 24, fInitialQ);
+  analysisManager->FillNtupleIColumn(0, 25, fQEnterSeg[0]);
+  analysisManager->FillNtupleIColumn(0, 26, fQEnterSeg[1]);
+  analysisManager->FillNtupleIColumn(0, 27, fQEnterSeg[2]);
+  analysisManager->FillNtupleIColumn(0, 28, fQEnterSeg[3]);
+  analysisManager->FillNtupleIColumn(0, 29, fQEnterSeg[4]);
+  analysisManager->FillNtupleIColumn(0, 30, fQEnterSeg[5]);
+  analysisManager->FillNtupleIColumn(0, 31, fQExitSeg[0]);
+  analysisManager->FillNtupleIColumn(0, 32, fQExitSeg[1]);
+  analysisManager->FillNtupleIColumn(0, 33, fQExitSeg[2]);
+  analysisManager->FillNtupleIColumn(0, 34, fQExitSeg[3]);
+  analysisManager->FillNtupleIColumn(0, 35, fQExitSeg[4]);
   analysisManager->FillNtupleIColumn(0, 36, fQExitSeg[5]);
-  analysisManager->FillNtupleIColumn(0, 37, fNChargeChanges);
+  analysisManager->FillNtupleIColumn(0, 37, fQExitSeg[5]);
+  analysisManager->FillNtupleIColumn(0, 38, fNChargeChanges);
 
   analysisManager->AddNtupleRow();
 }

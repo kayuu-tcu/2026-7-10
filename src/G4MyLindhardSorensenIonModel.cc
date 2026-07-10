@@ -175,7 +175,12 @@ G4MyLindhardSorensenIonModel::GetParticleCharge(const G4ParticleDefinition* p,
                                               const G4Material* mat,
                                               G4double kinEnergy)
 {
-  return corr->GetParticleCharge(p,mat,kinEnergy);
+  // Original Geant4 effective charge. This is a continuous dE/dx helper, not
+  // the discrete charge state tracked by IonChargeInfo/ChargeStateTable.
+  // return corr->GetParticleCharge(p,mat,kinEnergy);
+  (void)mat;
+  (void)kinEnergy;
+  return p->GetPDGCharge();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

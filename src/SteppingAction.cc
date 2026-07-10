@@ -44,7 +44,7 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     return;
   }
 
-  if (!IsInSensitiveDetector(step)) {
+  if (!IsInChargeExchangeRegion(step)) {
     return;
   }
 
@@ -56,7 +56,15 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   auto* info = dynamic_cast<IonChargeInfo*>(track->GetUserInformation());
   if (info == nullptr) {
-    const G4int initialQ = RoundChargeToInteger(track->GetDynamicParticle()->GetCharge());
+    // For ions, Geant4 stores H-like/He-like state as bound-electron
+    // occupancy. GetCharge() may still return the PDG nuclear charge.
+    // G4int initialQ = RoundChargeToInteger(track->GetDynamicParticle()->GetCharge());
+    const G4int occupancy = std::max(0, track->GetDynamicParticle()->GetTotalOccupancy());
+    G4int initialQ = projectileZ - occupancy;
+    if (occupancy == 0) {
+      initialQ = RoundChargeToInteger(track->GetDynamicParticle()->GetCharge());
+    }
+    initialQ = std::max(0, std::min(projectileZ, initialQ));
     const G4int initialDQ = std::max(0, std::min(6, projectileZ - initialQ));
     info = new IonChargeInfo(initialQ, initialDQ);
     track->SetUserInformation(info);
@@ -184,6 +192,29 @@ G4bool SteppingAction::IsInSensitiveDetector(const G4Step* step)
 
   const G4LogicalVolume* logicalVolume = touchable->GetVolume()->GetLogicalVolume();
   return logicalVolume != nullptr && logicalVolume->GetSensitiveDetector() != nullptr;
+}
+
+G4bool SteppingAction::IsInChargeExchangeRegion(const G4Step* step)
+{
+  if (step == nullptr || step->GetPreStepPoint() == nullptr) {
+    return false;
+  }
+
+  const auto* touchable = step->GetPreStepPoint()->GetTouchable();
+  if (touchable == nullptr || touchable->GetVolume() == nullptr) {
+    return false;
+  }
+
+  const G4LogicalVolume* logicalVolume = touchable->GetVolume()->GetLogicalVolume();
+  if (logicalVolume == nullptr) {
+    return false;
+  }
+
+  if (logicalVolume->GetSensitiveDetector() != nullptr) {
+    return true;
+  }
+
+  return logicalVolume->GetName() == "YoshiUpstreamKaptonWindowLV";
 }
 
 G4int SteppingAction::RoundChargeToInteger(G4double charge)

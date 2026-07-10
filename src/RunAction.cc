@@ -107,6 +107,7 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // analysisManager->CreateNtupleDColumn("EnterY4");
   // analysisManager->CreateNtupleDColumn("EnterY5");
   analysisManager->CreateNtupleDColumn("InitialEnergy");
+  analysisManager->CreateNtupleIColumn("InitialQ");
   analysisManager->CreateNtupleIColumn("QEnter0");
   analysisManager->CreateNtupleIColumn("QEnter1");
   analysisManager->CreateNtupleIColumn("QEnter2");
